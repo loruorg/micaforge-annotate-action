@@ -1,0 +1,30 @@
+name: Micaforge annotation
+description: Mark a deploy or a release on your Micaforge traffic chart, so you can see what it did to your visitors
+author: Micaforge
+branding:
+  icon: bar-chart-2
+  color: orange
+inputs:
+  api-key:
+    description: A Micaforge API key with the scope manage:write. Store it as a secret.
+    required: true
+  site:
+    description: The site ID, from Settings > Tracking setup in Micaforge.
+    required: true
+  text:
+    description: The note, up to 280 characters. Default for a release is its name, and for another event the first line of the commit message.
+  category:
+    description: A word for the kind of event, such as release or campaign.
+    default: release
+  color:
+    description: neutral, green or red.
+    default: neutral
+  host:
+    description: The address of your own Micaforge server.
+    default: https://api.micaforge.com
+outputs:
+  id:
+    description: The ID of the annotation.
+runs:
+  using: node24
+  main: index.js
